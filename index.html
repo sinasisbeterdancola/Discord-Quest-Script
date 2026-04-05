@@ -5,32 +5,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Discord Quest Spoofer</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #36393f; color: #dcddde; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .container { background-color: #2f3136; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); width: 80%; max-width: 800px; }
-        h1 { color: #fff; border-bottom: 1px solid #4f545c; padding-bottom: 10px; }
-        pre { background-color: #202225; padding: 1rem; border-radius: 4px; overflow-x: auto; font-size: 13px; color: #b9bbbe; border: 1px solid #202225; }
-        .copy-btn { background-color: #5865f2; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 10px; transition: 0.3s; }
-        .copy-btn:hover { background-color: #4752c4; }
-        .warning { color: #f04747; font-weight: bold; font-size: 0.9rem; margin-top: 10px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #36393f; color: #fff; padding: 20px; text-align: center; }
+        .box { background: #2f3136; border-radius: 12px; padding: 30px; max-width: 700px; margin: 40px auto; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        
+        /* Taalknoppen */
+        .lang-switch { margin-bottom: 20px; display: flex; justify-content: flex-end; gap: 10px; }
+        .lang-btn { background: #4f545c; font-size: 12px; padding: 5px 10px; }
+        .lang-btn.active { background: #5865f2; }
+
+        h1 { margin-top: 0; color: #fff; }
+        p { color: #b9bbbe; line-height: 1.5; }
+        
+        code { background: #202225; padding: 15px; display: block; margin: 25px 0; border-radius: 8px; color: #43b581; word-break: break-all; border: 1px solid #18191c; font-family: 'Consolas', monospace; }
+        
+        button { background: #5865f2; border: none; color: white; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.2s; }
+        button:hover { background: #4752c4; transform: translateY(-1px); }
+        button:active { transform: translateY(0); }
+
+        .credits { margin-top: 30px; border-top: 1px solid #4f545c; padding-top: 15px; font-size: 13px; color: #72767d; }
+        .credits a { color: #00aff4; text-decoration: none; }
+        .credits a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Discord Quest Spoofer</h1>
-        <p>Kopieer de onderstaande code en plak deze in de Discord Console (CTRL+SHIFT+I).</p>
-        <button class="copy-btn" onclick="copyCode()">Code Kopiëren</button>
-        <pre id="codeBlock">
-// Plak hier de volledige JavaScript code die je in je eerste bericht stuurde
-        </pre>
-        <p class="warning">PAS OP: Gebruik dit op eigen risico. Deel nooit je token en wees voorzichtig met scripts van derden.</p>
+
+<div class="box">
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('nl')">NL</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
     </div>
 
-    <script>
-        function copyCode() {
-            const code = document.getElementById('codeBlock').innerText;
-            navigator.clipboard.writeText(code);
-            alert('Code gekopieerd naar klembord!');
+    <h1 id="title">Discord Quest Spoofer</h1>
+    <p id="desc">Kopieer de onderstaande regel en plak deze in je Discord Console (Ctrl+Shift+I):</p>
+    
+    <code id="rawCode">fetch('https://raw.githubusercontent.com/sinasisbeterdancola/Discord-Quest-Script/main/quest.js').then(r=>r.text()).then(eval);</code>
+    
+    <button id="copyBtn" onclick="copyLink()">Kopieer Opdracht</button>
+
+    <div class="credits">
+        <span id="creditText">Script gebaseerd op de code van</span> 
+        <a href="https://gist.github.com/aamiaa/204cd9d42013ded9faf646fae7f89fbb" target="_blank">aamiaa</a>
+    </div>
+</div>
+
+<script>
+    const translations = {
+        nl: {
+            title: "Discord Quest Spoofer",
+            desc: "Kopieer de onderstaande regel en plak deze in je Discord Console (Ctrl+Shift+I):",
+            btn: "Kopieer Opdracht",
+            alert: "Gekopieerd! Plak dit in de Discord Console.",
+            credit: "Script gebaseerd op de code van"
+        },
+        en: {
+            title: "Discord Quest Spoofer",
+            desc: "Copy the line below and paste it into your Discord Console (Ctrl+Shift+I):",
+            btn: "Copy Command",
+            alert: "Copied! Paste this into the Discord Console.",
+            credit: "Script based on code by"
         }
-    </script>
+    };
+
+    function setLang(lang) {
+        document.getElementById('title').innerText = translations[lang].title;
+        document.getElementById('desc').innerText = translations[lang].desc;
+        document.getElementById('copyBtn').innerText = translations[lang].btn;
+        document.getElementById('creditText').innerText = translations[lang].credit;
+        
+        // Update actieve knop styling
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.innerText.toLowerCase() === lang) btn.classList.add('active');
+        });
+
+        window.currentLang = lang;
+    }
+
+    window.currentLang = 'nl';
+
+    function copyLink() {
+        const codeText = document.getElementById('rawCode').innerText;
+        navigator.clipboard.writeText(codeText);
+        alert(translations[window.currentLang].alert);
+    }
+</script>
+
 </body>
 </html>
